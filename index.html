@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gildassia Costa | Front-end</title>
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Poppins', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #faf0f5; /* tom neutro com leve rosa */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.8rem 1.2rem;
+        }
+
+        /* cartão principal com fundo BRANCO e detalhes rosas/lilás */
+        .portfolio-card {
+            max-width: 1100px;
+            width: 100%;
+            background-color: #ffffff;  /* FUNDO BRANCO */
+            border-radius: 3.5rem 3.5rem 2.5rem 2.5rem;
+            box-shadow: 0 30px 45px -20px rgba(170, 100, 150, 0.4),
+                        0 10px 0 0 #f5b0d0,      /* rosa sombra baixo */
+                        0 0 0 2px #f5c1df inset,  /* borda suave rosa */
+                        0 0 0 5px #ffffff inset;
+            padding: 2rem 2rem 1.8rem;
+            border: 2px solid #e3b0d3;           /* lilás médio */
+        }
+
+        /* ----- MENU (agora com fundo branco e detalhes rosa/lilás) ----- */
+        .nav-menu {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem 1.5rem;
+            margin-bottom: 2rem;
+            padding: 0.5rem 1rem;
+            background: #ffffff;  /* branco */
+            border-radius: 60px;
+            border: 2px solid #e5b7d4; /* lilás rosado */
+            box-shadow: 0 8px 0 #dca9c9;  /* sombra rosa mais escura */
+        }
+
+        .nav-item {
+            font-size: 1.3rem;
+            font-weight: 500;
+            padding: 0.6rem 1.8rem;
+            border-radius: 40px;
+            background: #ffeef7;   /* rosa claríssimo */
+            color: #97297a;
+            cursor: pointer;
+            transition: 0.2s ease;
+            border: 2px solid transparent;
+            box-shadow: 0 3px 0 #dc9bbd;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-item i {
+            color: #c45a9f;
+            font-size: 1.2rem;
+        }
+
+        .nav-item:hover {
+            background: #fddff2;
+            border-color: #fcb0dc;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 #cc80b0;
+        }
+
+        .nav-item.active {
+            background: #fbc1e2;
+            color: #7e2462;
+            border-color: #ff8ec7;
+            box-shadow: 0 5px 0 #b85b96;
+            font-weight: 600;
+        }
+
+        /* painel de conteúdo com fundo branco */
+        .content-panel {
+            background: #ffffff;  /* BRANCO */
+            border-radius: 3rem 2rem 3rem 2rem;
+            padding: 2.5rem 2rem;
+            border: 2px solid #ecc0dc; /* lilás claro */
+            box-shadow: 0 10px 20px #fad3e6, inset 0 0 0 3px #fff;
+            margin-top: 1rem;
+        }
+
+        /* alternância de seções */
+        .section {
+            display: none;
+            animation: fadeIn 0.25s ease;
+        }
+        .section.active-section {
+            display: block;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0.3; transform: translateY(8px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ------- SOBRE COM ESPAÇO PARA FOTO (FUNDO BRANCO) ------- */
+        .sobre-container {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 2.5rem;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ÁREA DA FOTO (placeholder) - integração rosa/lilás */
+        .foto-area {
+            flex: 1 1 260px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .foto-placeholder {
+            width: 260px;
+            height: 260px;
+            background: #ffe1f2;  /* rosa bem clarinho */
+            border-radius: 45% 55% 40% 60% / 50% 45% 55% 50%;  /* forma orgânica e suave */
+            box-shadow: 20px 20px 0 #e3abd0,   /* sombra lilás */
+                        0 0 0 4px #ffffff, 
+                        0 0 0 7px #f5b7d6;     /* moldura rosa */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #a34483;
+            transition: 0.2s;
+            border: 2px solid white;
+            overflow: hidden;
+        }
+
+        .foto-placeholder i {
+            font-size: 5rem;
+            color: #ce79af;
+            filter: drop-shadow(2px 4px 4px #eba7d0);
+            margin-bottom: 0.5rem;
+        }
+
+        .foto-placeholder span {
+            background: #ffffffdd;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #a74285;
+            border: 2px solid #f29ec9;
+            backdrop-filter: blur(4px);
+        }
+
+        /* TEXTO SOBRE */
+        .sobre-texto-area {
+            flex: 2 1 350px;
+        }
+
+        .sobre-header {
+            margin-bottom: 1rem;
+        }
+
+        .sobre-header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            color: #2d1428; /* quase preto suave */
+            line-height: 1.2;
+        }
+
+        .sobre-header .sub {
+            font-size: 1.4rem;
+            background: #fdd5f0;  /* rosa */
+            color: #752d63;
+            padding: 0.2rem 1.8rem;
+            border-radius: 40px;
+            display: inline-block;
+            border: 2px solid #f5abd2;
+            margin-top: 0.2rem;
+        }
+
+        .sobre-descricao {
+            background: #fef6fc;  /* off-white com leve rosa */
+            border-radius: 2.5rem 1rem 2.5rem 1rem;
+            padding: 1.8rem 2rem;
+            font-size: 1.2rem;
+            color: #31202b;
+            border: 2px solid #ecc0da;
+            box-shadow: inset 0 2px 8px #fde2f3, 0 12px 0 #dcb2cf;  /* sombra lilás */
+            margin: 1.5rem 0 1rem;
+        }
+
+        .sobre-descricao i {
+            color: #be679b;
+            margin-right: 8px;
+        }
+
+        .contato-rapido {
+            display: flex;
+            gap: 1.2rem;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            margin-top: 1.8rem;
+        }
+
+        .contato-rapido span {
+            background: #ffe9f9;
+            padding: 0.5rem 1.8rem;
+            border-radius: 40px;
+            border: 2px solid #fdb5da;
+            color: #8b3d77;
+            font-weight: 500;
+            box-shadow: 0 4px 0 #cb91b6;
+        }
+
+        /* HABILIDADES (mantendo estilo, agora fundo branco) */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+            gap: 2rem 1.5rem;
+            margin: 2rem 0 0;
+        }
+        .skill-card {
+            background: #fdeff8;  /* rosa bebê */
+            border-radius: 2.5rem 1.5rem 2.5rem 1.5rem;
+            padding: 2rem 1rem 1.5rem;
+            border: 2px solid #f5b5d8;
+            box-shadow: 0 12px 0 #d594b9, 0 8px 15px #e8b8d3;
+            text-align: center;
+        }
+        .skill-icon {
+            font-size: 3rem;
+            color: #c24a99;
+        }
+        .skill-name {
+            font-size: 2rem;
+            font-weight: 600;
+            background: #fff2fb;
+            display: inline-block;
+            padding: 0.1rem 1.5rem;
+            border-radius: 40px;
+            border: 1px solid #fdbbdc;
+        }
+        .skill-level {
+            font-size: 1.2rem;
+            background: #b34f93;
+            color: white;
+            padding: 0.3rem 1.2rem;
+            border-radius: 40px;
+            width: fit-content;
+            margin: 0.5rem auto;
+        }
+        .level-bar-bg {
+            width: 85%;
+            height: 12px;
+            background: #fbcfe6;
+            border-radius: 40px;
+            margin: 0.7rem auto;
+        }
+        .level-fill {
+            height: 12px;
+            border-radius: 40px;
+            background: linear-gradient(90deg, #f075b5, #b347a3);
+        }
+
+        /* projetos placeholder */
+        .projetos-placeholder {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 5rem 2rem 5rem 2rem;
+            padding: 2.5rem 1.5rem;
+            border: 3px dashed #d67cb3;
+            margin: 2rem 0 1rem;
+        }
+        .proj-card {
+            background: #ffe8f4;
+            width: 200px;
+            border-radius: 3rem 1rem 3rem 1rem;
+            padding: 2rem 1rem;
+            border: 2px solid #ffa7d3;
+            box-shadow: 0 12px 0 #d191bc;
+            text-align: center;
+        }
+        .github-msg {
+            text-align: center;
+            background: #ffdaf0;
+            width: fit-content;
+            margin: 1.5rem auto 0;
+            padding: 0.8rem 2.5rem;
+            border-radius: 60px;
+            border: 2px solid #ed9ac9;
+            color: #7c3570;
+            box-shadow: 0 5px 0 #cb87b2;
+        }
+        .em-breve {
+            display: inline-block;
+            background: #ffd5f0;
+            margin-top: 1rem;
+            padding: 0.4rem 2rem;
+            border-radius: 60px;
+            color: #a04983;
+            border: 2px solid #fd9dcd;
+        }
+
+        /* rodapé */
+        .footer-note {
+            margin-top: 2.5rem;
+            text-align: center;
+            color: #ab6193;
+            font-size: 1.1rem;
+            border-top: 3px solid #fec1e2;
+            padding-top: 1.3rem;
+        }
+        .img{
+            width: 300px;
+            border-radius: 35px;
+        }
+        @media (max-width: 700px) {
+            .sobre-container {
+                flex-direction: column;
+                text-align: center;
+            }
+            .contato-rapido {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="portfolio-card">
+        <!-- menu fixo -->
+        <div class="nav-menu">
+            <div class="nav-item active" data-section="sobre" id="menu-sobre">
+                <i class="fa-regular fa-user"></i> Sobre
+            </div>
+            <div class="nav-item" data-section="habilidades" id="menu-habilidades">
+                <i class="fa-regular fa-star"></i> Habilidades
+            </div>
+            <div class="nav-item" data-section="projetos" id="menu-projetos">
+                <i class="fa-regular fa-folder"></i> Projetos
+            </div>
+        </div>
+
+        <!-- conteúdo com fundo branco -->
+        <div class="content-panel">
+            <!-- SEÇÃO SOBRE (foto + texto) -->
+            <div id="section-sobre" class="section active-section">
+                <div class="sobre-container">
+                    <!-- ÁREA DA IMAGEM (placeholder) -->
+                    <div class="foto-area">
+                        <div class="foto-placeholder">
+                            <img src="foto.png" alt="" class="img">
+                        </div>
+                    </div>
+
+                    <!-- Texto sobre -->
+                    <div class="sobre-texto-area">
+                        <div class="sobre-header">
+                            <h1>Gildassia Primeiro da Costa</h1>
+                            <div class="sub">front-end developer <i class="fa-regular fa-heart" style="color:#e676b0;"></i></div>
+                        </div>
+
+                        <div class="sobre-descricao">
+                            <i class="fa-solid fa-quote-left"></i> Programadora com foco em interfaces bonitas e funcionais. <br>
+                            Adoro transformar ideias em código com estilo — e minhas cores favoritas, pink e lilás, estão sempre presentes. <br>
+                            <i class="fa-regular fa-face-smile"></i> Buscando primeiro desafio como Front-end.
+                        </div>
+
+                        <div class="contato-rapido">
+                            <span><i class="fa-regular fa-envelope"></i> gildassia.costa@email.com</span>
+                            <span><i class="fa-brands fa-linkedin"></i> /in/gildassia-dev</span>
+                            <span><i class="fa-brands fa-github"></i> github.com/gildassia</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SEÇÃO HABILIDADES -->
+            <div id="section-habilidades" class="section">
+                <h2 style="font-size: 2.4rem; color:#a14a8f; margin-bottom: 1rem; border-left: 12px solid #f7abd2; padding-left: 1.2rem;">
+                    <i class="fa-regular fa-gem" style="color:#ca6fa9;"></i> habilidades técnicas
+                </h2>
+                <div class="skills-grid">
+                    <!-- React básico -->
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-react"></i></div>
+                        <div class="skill-name">React</div>
+                        <div class="skill-level">básico</div>
+                        <div class="level-bar-bg"><div class="level-fill" style="width: 32%;"></div></div>
+                    </div>
+                    <!-- HTML avançado -->
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-html5"></i></div>
+                        <div class="skill-name">HTML</div>
+                        <div class="skill-level">avançado</div>
+                        <div class="level-bar-bg"><div class="level-fill" style="width: 92%;"></div></div>
+                    </div>
+                    <!-- CSS avançado -->
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-css3-alt"></i></div>
+                        <div class="skill-name">CSS</div>
+                        <div class="skill-level">avançado</div>
+                        <div class="level-bar-bg"><div class="level-fill" style="width: 92%;"></div></div>
+                    </div>
+                    <!-- JS avançado -->
+                    <div class="skill-card">
+                        <div class="skill-icon"><i class="fa-brands fa-js"></i></div>
+                        <div class="skill-name">JavaScript</div>
+                        <div class="skill-level">avançado</div>
+                        <div class="level-bar-bg"><div class="level-fill" style="width: 92%;"></div></div>
+                    </div>
+                </div>
+                <p style="text-align: center; margin-top: 2.2rem; background: #ffdaf1; border-radius: 60px; padding: 0.6rem; color: #992f77;">
+                    <i class="fa-regular fa-clock"></i> React em evolução — em breve projetos
+                </p>
+            </div>
+
+            <!-- SEÇÃO PROJETOS (placeholder) -->
+            <div id="section-projetos" class="section">
+                <h2 style="font-size: 2.4rem; color:#b15594; margin-bottom: 0.5rem;">
+                    <i class="fa-regular fa-folder-open" style="color:#e07bb6;"></i> projetos
+                </h2>
+                <div class="projetos-placeholder">
+                    <div class="proj-card">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                        <h3>Portfólio</h3>
+                        <p>em breve</p>
+                    </div>
+                    <div class="proj-card">
+                        <i class="fa-regular fa-sun"></i>
+                        <h3>Weather app</h3>
+                        <p>ideia</p>
+                    </div>
+                    <div class="proj-card">
+                        <i class="fa-regular fa-rectangle-ad"></i>
+                        <h3>Landing page</h3>
+                        <p>futuro</p>
+                    </div>
+                </div>
+                <div class="github-msg">
+                    <i class="fa-brands fa-github"></i> GitHub ainda sem projetos públicos (reservado para o futuro)
+                </div>
+                <div class="em-breve">
+                    <i class="fa-regular fa-star"></i> espaço reservado para futuros projetos <i class="fa-regular fa-star"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- rodapé com as cores -->
+        <div class="footer-note">
+            <i class="fa-solid fa-heart" style="color:#f178b0;"></i>  pink & lilás  <i class="fa-solid fa-heart" style="color:#b388d4;"></i><br>
+            <span style="color: #8c5280;">Gildassia Primeiro da Costa – Front-end</span>
+        </div>
+    </div>
+
+    <!-- scripts para alternar abas -->
+    <script>
+        (function() {
+            const menuItems = document.querySelectorAll('.nav-item');
+            const sections = {
+                sobre: document.getElementById('section-sobre'),
+                habilidades: document.getElementById('section-habilidades'),
+                projetos: document.getElementById('section-projetos')
+            };
+
+            function activateSection(sectionId) {
+                Object.values(sections).forEach(sec => sec.classList.remove('active-section'));
+                if (sections[sectionId]) sections[sectionId].classList.add('active-section');
+
+                menuItems.forEach(item => item.classList.remove('active'));
+                document.querySelector(`.nav-item[data-section="${sectionId}"]`).classList.add('active');
+            }
+
+            menuItems.forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const sectionId = this.getAttribute('data-section');
+                    if (sectionId) activateSection(sectionId);
+                });
+            });
+
+            activateSection('sobre'); // garante que sobre comece ativa
+        })();
+    </script>
+    <!-- elementos decorativos sutis (branco/rosa) -->
+    <div style="position: fixed; bottom: 10px; left: 10px; opacity: 0.1; pointer-events: none; z-index: -1;">
+        <i class="fa-solid fa-circle" style="color: #f5b0d0; font-size: 10rem;"></i>
+    </div>
+    <div style="position: fixed; top: 10px; right: 10px; opacity: 0.1; pointer-events: none; z-index: -1;">
+        <i class="fa-solid fa-circle" style="color: #d9b0e6; font-size: 12rem;"></i>
+    </div>
+</body>
+</html>
